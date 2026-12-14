@@ -4,6 +4,11 @@ type: software
 title: "OFSI ConList.csv compatibility feed: drop-in Consolidated List CSV rebuilt daily from the UK Sanctions List"
 authors:
   - name: "Tensorust LLC"
+doi: "10.5281/zenodo.25210715"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25210715"
+    description: "Concept DOI on Zenodo: resolves to the latest version; each release also has its own version DOI."
 repository-code: "https://github.com/Mattbusel/ofsi-conlist-compat"
 url: "https://github.com/Mattbusel/ofsi-conlist-compat/releases/latest"
 license:
