@@ -1,0 +1,74 @@
+name: Build ConList.csv
+
+on:
+  schedule:
+    - cron: "41 6 * * *"   # daily; the FCDO usually publishes UK Sanctions List updates during UK office hours
+    - cron: "41 17 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["build.py", "tests/**", ".github/workflows/build.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build from the UK Sanctions List
+        run: python build.py --out dist
+
+      - name: Check the ConList.csv format
+        run: python tests/validate.py dist/ConList.csv
+
+      - name: Skip when the content did not change
+        id: changed
+        run: |
+          new=$(python -c "import json;print(json.load(open('dist/manifest.json'))['sha256'])")
+          old=$(curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data/manifest.json" | python -c "import json,sys;print(json.load(sys.stdin)['sha256'])" || true)
+          echo "sha=$new" >> "$GITHUB_OUTPUT"
+          if [ "$new" = "$old" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "ConList.csv unchanged ($new)"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish the data branch (CORS-enabled raw URLs)
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          cp ATTRIBUTION.txt dist/
+          cd dist
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ConList.csv manifest.json ATTRIBUTION.txt
+          git commit -q -m "ConList.csv for UK Sanctions List report date $(python -c "import json;print(json.load(open('manifest.json'))['report_date'])")"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" data
+
+      - name: Publish a release (stable latest/download URL)
+        if: steps.changed.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          date_dmy=$(python -c "import json;print(json.load(open('dist/manifest.json'))['report_date'])")
+          tag="$(echo "$date_dmy" | awk -F/ '{print $3"-"$2"-"$1}')-$(echo "${{ steps.changed.outputs.sha }}" | cut -c1-8)"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "release $tag exists"; exit 0
+          fi
+          gh release create "$tag" dist/ConList.csv dist/manifest.json ATTRIBUTION.txt \
+            --title "ConList.csv, UK Sanctions List of $date_dmy" \
+            --notes "OFSI ConList.csv compatible file built from the UK Sanctions List published $date_dmy. $(cat ATTRIBUTION.txt | head -1)" \
+            --latest
