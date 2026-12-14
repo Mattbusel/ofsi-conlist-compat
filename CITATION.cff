@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this, please cite it as below."
+type: software
+title: "OFSI ConList.csv compatibility feed: drop-in Consolidated List CSV rebuilt daily from the UK Sanctions List"
+authors:
+  - name: "Tensorust LLC"
+repository-code: "https://github.com/Mattbusel/ofsi-conlist-compat"
+url: "https://github.com/Mattbusel/ofsi-conlist-compat/releases/latest"
+license:
+  - MIT
+  - OGL-UK-3.0
+keywords:
+  - "sanctions"
+  - "UK Sanctions List"
+  - "OFSI"
+  - "Consolidated List"
+  - "ConList"
+  - "sanctions screening"
+  - "KYC"
+  - "AML"
+  - "compliance"
+  - "open data"

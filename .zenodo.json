@@ -1,0 +1,43 @@
+{
+  "upload_type": "software",
+  "title": "OFSI ConList.csv compatibility feed: drop-in Consolidated List CSV rebuilt daily from the UK Sanctions List",
+  "description": "<p>OFSI's Consolidated List of Financial Sanctions Targets closed on 28 January 2026 and its download URLs now answer HTTP 409. This feed publishes a drop-in ConList.csv with the same 36 columns, rebuilt daily from the official UK Sanctions List published by the Foreign, Commonwealth and Development Office, so screening systems that read the old file keep working.</p><p>Each Zenodo version archives the builder, its tests and the GitHub workflow at the tagged release. The current ConList.csv and manifest.json are always at https://github.com/Mattbusel/ofsi-conlist-compat/releases/latest</p><p>Contains public sector information licensed under the Open Government Licence v3.0. Code: MIT.</p><p>US, EU, UN and UK sanctions screening with listing dates: Tensorust Restricted Parties, https://tensorust.com/restricted-parties?utm_source=zenodo&utm_medium=record&channel=zenodo</p>",
+  "creators": [
+    {
+      "name": "Tensorust LLC"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "sanctions",
+    "UK Sanctions List",
+    "OFSI",
+    "Consolidated List",
+    "ConList",
+    "sanctions screening",
+    "KYC",
+    "AML",
+    "compliance",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Mattbusel/ofsi-conlist-compat/releases/latest",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://tensorust.com/restricted-parties?utm_source=zenodo&utm_medium=record&channel=zenodo",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
+}
