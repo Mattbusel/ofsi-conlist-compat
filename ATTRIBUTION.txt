@@ -1,0 +1,8 @@
+Contains public sector information licensed under the Open Government Licence v3.0.
+Source: UK Sanctions List, Foreign, Commonwealth & Development Office
+https://www.gov.uk/government/publications/the-uk-sanctions-list
+Licence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+ConList.csv in this repository is a reformatting of that list into the column layout of the
+closed OFSI Consolidated List. It is not an official HM Treasury, OFSI or FCDO publication,
+and no endorsement by them is implied.

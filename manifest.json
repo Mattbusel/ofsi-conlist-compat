@@ -1,0 +1,37 @@
+{
+  "file": "ConList.csv",
+  "format": "OFSI Consolidated List CSV (2022 format): same 36 columns, DD/MM/YYYY dates, one row per name x date of birth x address",
+  "report_date": "17/12/2026",
+  "built_at": "2026-12-17T21:30:26+00:00",
+  "sha256": "3d85e1010eb0ae61f6f69eaeaadf404ed18ef13e6ac692c14676d6e5c78b126e",
+  "bytes": 18224652,
+  "rows": 21025,
+  "groups": 5781,
+  "group_types": {
+    "Individual": 4064,
+    "Entity": 1702,
+    "Ship": 15
+  },
+  "groups_with_synthetic_id": 668,
+  "source_rows": 59078,
+  "source_rows_without_asset_freeze": 872,
+  "source": {
+    "name": "UK Sanctions List",
+    "publisher": "Foreign, Commonwealth & Development Office",
+    "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+    "page": "https://www.gov.uk/government/publications/the-uk-sanctions-list",
+    "licence": "Open Government Licence v3.0",
+    "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: UK Sanctions List, Foreign, Commonwealth & Development Office."
+  },
+  "scope": "Entries of the UK Sanctions List with an asset freeze, the scope of the closed OFSI Consolidated List. Not an official HM Treasury or FCDO publication; not legal advice.",
+  "stable_urls": {
+    "release": "https://github.com/Mattbusel/ofsi-conlist-compat/releases/latest/download/ConList.csv",
+    "cors": "https://raw.githubusercontent.com/Mattbusel/ofsi-conlist-compat/data/ConList.csv",
+    "manifest": "https://raw.githubusercontent.com/Mattbusel/ofsi-conlist-compat/data/manifest.json"
+  },
+  "global_screening": {
+    "description": "Matching, ownership (50% rule), list history and KYB across UK, US, EU, UN and other lists",
+    "url": "https://tensorust.com/restricted-parties/checkout?utm_source=ofsi-compat&utm_medium=manifest&utm_campaign=global#global"
+  }
+}
